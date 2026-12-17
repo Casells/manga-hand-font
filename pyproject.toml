@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manga-hand-font"
+description = "Make a font, Cyrillic included, in the hand of a few lettered words from a comic, or drawn by a pen"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+dependencies = ["numpy", "onnxruntime", "opencv-python", "fonttools", "pillow"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+torch = ["torch"]
+test = ["pytest"]
+
+[project.scripts]
+manga-hand-font = "manga_hand_font.__main__:main"
+
+[tool.setuptools]
+packages = ["manga_hand_font"]
+
+[tool.setuptools.package-data]
+manga_hand_font = ["weights/*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "manga_hand_font.__version__" }
